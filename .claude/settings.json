@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:unsplash.com)",
+      "Bash(node -e \"require\\('playwright'\\); console.log\\('playwright OK'\\)\")",
+      "Bash(node -e \"require\\('puppeteer'\\); console.log\\('puppeteer OK'\\)\")",
+      "Read(//private/tmp/claude-501/bundled-skills/2.1.198/**)",
+      "Bash(find / -maxdepth 4 -iname \"*playwright*\")",
+      "Bash(npm ls *)",
+      "Bash(npm view *)"
+    ]
+  }
+}

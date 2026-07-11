@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Central &amp; South — East Newark, NJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3E9;
+    --cream-2:#F3E6D4;
+    --ink:#2B1B14;
+    --paprika:#E0501C;
+    --paprika-dark:#B23A11;
+    --green:#1F6E4A;
+    --green-dark:#16332A;
+    --gold:#F0B429;
+    --text:#3D2A1E;
+    --text-soft:#6E5847;
+    --line: rgba(61,42,30,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--text);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--paprika);
+    font-weight:700;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  button{font-family:'Work Sans',sans-serif; cursor:pointer;}
+
+  /* ---------- ORIGIN TAGS (signature element) ---------- */
+  .origin{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:'Space Mono', monospace; font-size:0.68rem; font-weight:700;
+    letter-spacing:0.04em; padding:3px 9px; border-radius:100px;
+    background:rgba(31,110,74,0.1); color:var(--green-dark);
+    border:1px solid rgba(31,110,74,0.25);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,243,233,0.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:800;
+    font-size:1.25rem;
+    color:var(--ink);
+    line-height:1.1;
+  }
+  .logo span{display:block; font-family:'Space Mono',monospace; font-weight:400; font-size:0.62rem; letter-spacing:0.12em; color:var(--paprika); text-transform:uppercase; margin-top:2px;}
+  .nav-links{display:flex; gap:32px; font-weight:600; font-size:0.92rem;}
+  .nav-links a{position:relative; padding:4px 0;}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px;
+    background:var(--paprika); transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--paprika); color:var(--cream); padding:11px 22px;
+    border-radius:100px; font-weight:700; font-size:0.88rem; border:none;
+    box-shadow:0 4px 14px rgba(224,80,28,0.3);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(224,80,28,0.4);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:60px 0 50px; position:relative;}
+  .hero .wrap{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+  .hero-eyebrow{display:flex; align-items:center; gap:10px; margin-bottom:16px;}
+  .hero h1{font-size:clamp(2.4rem, 4.6vw, 3.7rem); line-height:1.03; margin-bottom:18px;}
+  .hero h1 em{font-style:normal; color:var(--paprika);}
+  .hero p.lede{font-size:1.1rem; color:var(--text-soft); max-width:480px; margin-bottom:26px;}
+  .flag-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-bottom:24px;}
+  .btn-primary{
+    background:var(--ink); color:var(--cream); padding:15px 28px; border-radius:100px;
+    font-weight:700; font-size:0.96rem; border:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px); background:var(--green-dark);}
+  .btn-secondary{
+    background:transparent; color:var(--ink); padding:15px 26px; border-radius:100px;
+    font-weight:700; font-size:0.96rem; border:2px solid var(--ink);
+    transition:transform .2s ease, background .2s ease, color .2s ease;
+  }
+  .btn-secondary:hover{transform:translateY(-2px); background:var(--ink); color:var(--cream);}
+  .rating-badge{display:inline-flex; align-items:center; gap:10px; font-family:'Space Mono', monospace; font-size:0.85rem;}
+  .stars{color:var(--gold); letter-spacing:1px; font-size:1rem;}
+  .hero-photo{
+    position:relative; border-radius:22px; overflow:hidden; aspect-ratio:5/6;
+    box-shadow:0 26px 54px rgba(43,27,20,0.24);
+  }
+  .hero-photo img{width:100%; height:100%; object-fit:cover;}
+  .hero-badge{
+    position:absolute; bottom:18px; left:18px; background:var(--cream);
+    padding:14px 18px; border-radius:14px; box-shadow:0 10px 24px rgba(0,0,0,0.2);
+    display:flex; align-items:center; gap:12px;
+  }
+  .hero-badge .n{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.6rem; color:var(--paprika); line-height:1;}
+  .hero-badge .t{font-family:'Space Mono',monospace; font-size:0.66rem; color:var(--text-soft); line-height:1.3;}
+
+  /* ---------- STRIP ---------- */
+  .strip{background:var(--green-dark); color:var(--cream); padding:16px 0; overflow:hidden;}
+  .strip-track{display:flex; gap:44px; white-space:nowrap; font-family:'Space Mono',monospace; font-size:0.82rem; letter-spacing:0.06em; animation:scroll 26s linear infinite;}
+  .strip-track span{opacity:0.85;}
+  @keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion: reduce){.strip-track{animation:none;}}
+
+  /* ---------- MENU SECTIONS ---------- */
+  .menu{padding:88px 0 40px;}
+  .menu-head{max-width:640px; margin-bottom:48px;}
+  .menu-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem); margin:14px 0 12px;}
+  .menu-head p{color:var(--text-soft); font-size:1.05rem;}
+  .menu-cat{margin-bottom:64px;}
+  .menu-cat-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:24px; border-bottom:2px solid var(--ink); padding-bottom:10px;}
+  .menu-cat-head h3{font-size:1.4rem;}
+  .menu-cat-head .count{font-family:'Space Mono',monospace; font-size:0.78rem; color:var(--text-soft);}
+  .dish-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .dish-card{background:var(--cream-2); border-radius:16px; overflow:hidden; border:1px solid var(--line); transition:transform .25s ease, box-shadow .25s ease;}
+  .dish-card:hover{transform:translateY(-5px); box-shadow:0 16px 30px rgba(43,27,20,0.12);}
+  .dish-photo{aspect-ratio:4/3; overflow:hidden;}
+  .dish-photo img{width:100%; height:100%; object-fit:cover; transition:transform .4s ease;}
+  .dish-card:hover .dish-photo img{transform:scale(1.06);}
+  .dish-body{padding:18px 20px;}
+  .dish-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:8px;}
+  .dish-body h4{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:1.05rem; color:var(--ink);}
+  .dish-price{font-family:'Space Mono',monospace; font-weight:700; color:var(--paprika); font-size:0.95rem; white-space:nowrap;}
+  .dish-body p{font-size:0.88rem; color:var(--text-soft); margin-bottom:10px;}
+  .dish-no-photo{
+    background:var(--cream-2); border-radius:16px; border:1px solid var(--line);
+    padding:18px 20px; transition:transform .2s ease;
+  }
+  .dish-no-photo:hover{transform:translateY(-3px);}
+  .list-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  .list-card{
+    background:var(--cream-2); border-radius:16px; overflow:hidden; border:1px solid var(--line);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .list-card:hover{transform:translateY(-4px); box-shadow:0 14px 28px rgba(43,27,20,0.1);}
+  .list-photo{aspect-ratio:16/10; overflow:hidden;}
+  .list-photo img{width:100%; height:100%; object-fit:cover; transition:transform .4s ease;}
+  .list-card:hover .list-photo img{transform:scale(1.05);}
+  .list-item{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:14px 16px;}
+  .list-item .nm{font-weight:600; font-size:0.95rem; line-height:1.35;}
+  .list-item .pr{font-family:'Space Mono',monospace; color:var(--paprika); font-weight:700; font-size:0.88rem; white-space:nowrap;}
+  .full-menu-note{
+    margin-top:24px; padding:22px 26px; background:var(--ink); color:var(--cream);
+    border-radius:16px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  .full-menu-note p{font-size:0.95rem; opacity:0.85; max-width:420px;}
+  .full-menu-note .btn-primary{background:var(--paprika);}
+  .full-menu-note .btn-primary:hover{background:var(--paprika-dark);}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{padding:40px 0 90px;}
+  .gallery .eyebrow{color:var(--green);}
+  .gallery h2{font-size:clamp(1.9rem,3.4vw,2.6rem); margin:14px 0 30px;}
+  .gallery-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; grid-template-rows:190px 190px; gap:16px;}
+  .gallery-item{border-radius:16px; overflow:hidden; position:relative;}
+  .gallery-item img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+  .gallery-item:hover img{transform:scale(1.07);}
+  .gi-1{grid-row:1 / 3;}
+  .gi-4{grid-column:2 / 4;}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background:var(--ink); color:var(--cream); padding:90px 0;}
+  .reviews .eyebrow{color:var(--gold);}
+  .reviews-head{display:flex; align-items:flex-end; justify-content:space-between; gap:30px; flex-wrap:wrap; margin-bottom:44px;}
+  .reviews h2{color:var(--cream); font-size:clamp(1.9rem,3.4vw,2.6rem); margin-top:14px;}
+  .big-rating{text-align:right;}
+  .big-rating .num{font-family:'Bricolage Grotesque',sans-serif; font-size:3.2rem; font-weight:800; line-height:1; color:var(--cream);}
+  .big-rating .stars{font-size:1.15rem;}
+  .big-rating .count{font-size:0.82rem; color:rgba(251,243,233,0.6); font-family:'Space Mono',monospace;}
+  .review-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .review-card{
+    background:rgba(251,243,233,0.06); border-radius:16px; padding:26px 22px;
+    border:1px solid rgba(251,243,233,0.12);
+  }
+  .review-card .quote-mark{font-family:'Bricolage Grotesque',sans-serif; font-size:2.4rem; color:var(--gold); line-height:1; opacity:.7;}
+  .review-card p{margin-top:6px; font-size:0.98rem;}
+  .review-card .who{margin-top:14px; font-family:'Space Mono',monospace; font-size:0.76rem; color:rgba(251,243,233,0.55);}
+
+  /* ---------- VISIT ---------- */
+  .visit{padding:90px 0 70px;}
+  .visit .wrap{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  .visit .eyebrow{color:var(--paprika);}
+  .visit h2{font-size:clamp(1.9rem,3.4vw,2.6rem); margin:14px 0 22px;}
+  .amenity-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px;}
+  .amenity{
+    font-family:'Space Mono',monospace; font-size:0.74rem; padding:6px 12px; border-radius:100px;
+    background:var(--cream-2); border:1px solid var(--line); color:var(--text-soft);
+  }
+  .info-row{display:flex; gap:16px; padding:16px 0; border-top:1px solid var(--line);}
+  .info-row:last-of-type{border-bottom:1px solid var(--line);}
+  .info-row svg{width:20px; height:20px; flex-shrink:0; margin-top:2px; color:var(--paprika);}
+  .info-row .lbl{font-family:'Space Mono',monospace; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-soft); margin-bottom:4px;}
+  .info-row .val{font-size:1rem; font-weight:600;}
+  .visit-actions{display:flex; gap:14px; margin-top:26px; flex-wrap:wrap;}
+  .map-card{
+    border-radius:20px; overflow:hidden; background:var(--green-dark); position:relative;
+    display:flex; align-items:center; justify-content:center; min-height:340px;
+  }
+  .map-card svg{position:absolute; inset:0; width:100%; height:100%; opacity:.5;}
+  .map-pin{position:relative; z-index:2; text-align:center;}
+  .map-pin .pin-icon{width:44px; height:44px; color:var(--paprika); margin:0 auto 12px;}
+  .map-pin .addr{font-family:'Space Mono',monospace; font-size:0.92rem; color:var(--cream);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:rgba(251,243,233,0.6); padding:32px 0;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
+  footer .logo{color:var(--cream); font-size:1rem;}
+  footer .logo span{color:rgba(251,243,233,0.5);}
+  footer .fine{font-family:'Space Mono',monospace; font-size:0.76rem;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr; gap:34px;}
+    .hero-photo{order:-1; max-width:380px; margin:0 auto; width:100%;}
+    .dish-grid{grid-template-columns:repeat(2,1fr);}
+    .list-grid{grid-template-columns:1fr;}
+    .review-grid{grid-template-columns:1fr;}
+    .visit .wrap{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .gallery-grid{grid-template-columns:1fr 1fr; grid-template-rows:160px 160px 160px;}
+    .gi-1{grid-row:auto; grid-column:1 / 3;}
+    .gi-4{grid-column:1 / 3;}
+  }
+  @media (max-width:560px){
+    .dish-grid{grid-template-columns:1fr;}
+    .hero{padding:44px 0 30px;}
+    .nav-cta{padding:9px 16px; font-size:0.8rem;}
+    .gallery-grid{grid-template-columns:1fr; grid-template-rows:repeat(4,190px);}
+    .gi-1,.gi-4{grid-column:1;}
+  }
+  :focus-visible{outline:3px solid var(--paprika); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Café Central &amp; South<span>East Newark, NJ</span></div>
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a class="nav-cta" href="#visit">Order now</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M10 2v16M2 10h16" stroke="#E0501C" stroke-width="1.6"/></svg>
+        <span class="eyebrow">160 Central Ave · East Newark</span>
+      </div>
+      <h1>Breakfast from everywhere, <em>all in one place.</em></h1>
+      <p class="lede">Omelettes, Portuguese rolls, Brazilian salgados, Peruvian plates, and Salvadoran bread — one all-day menu built by a neighborhood that speaks three languages over the counter.</p>
+      <div class="flag-row">
+        <span class="origin">🇧🇷 Brazil</span>
+        <span class="origin">🇵🇹 Portugal</span>
+        <span class="origin">🇪🇨 Ecuador</span>
+        <span class="origin">🇸🇻 El Salvador</span>
+        <span class="origin">🇬🇹 Guatemala</span>
+        <span class="origin">🇵🇪 Peru</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#visit">Order pickup
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn-secondary" href="#menu">See the menu</a>
+      </div>
+      <div class="rating-badge">
+        <span class="stars">★★★★☆</span>
+        <span>4.4 rating — 35 reviews on Google</span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="public/storefront-retouched.png" alt="Café Central & South storefront in East Newark" loading="eager">
+      <div class="hero-badge">
+        <div class="n">4.4★</div>
+        <div class="t">35 REVIEWS<br>$10–20 / PERSON</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>OUTDOOR SEATING</span><span>·</span><span>WI-FI</span><span>·</span><span>DOGS ALLOWED</span><span>·</span><span>OPEN DAILY FROM 8:30 AM</span><span>·</span>
+    <span>OUTDOOR SEATING</span><span>·</span><span>WI-FI</span><span>·</span><span>DOGS ALLOWED</span><span>·</span><span>OPEN DAILY FROM 8:30 AM</span><span>·</span>
+  </div>
+</div>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <span class="eyebrow">On the menu</span>
+      <h2>A few things worth ordering</h2>
+      <p>The full menu runs well past 100 items — here's where regulars actually start. Origin tags mark where a dish comes from.</p>
+    </div>
+
+    <div class="menu-cat">
+      <div class="menu-cat-head">
+        <h3>Breakfast &amp; Omelettes</h3>
+        <span class="count">served all day</span>
+      </div>
+      <div class="dish-grid">
+        <div class="dish-card">
+          <div class="dish-photo"><img src="https://images.unsplash.com/photo-1745871004799-4ff41b068b24?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Breakfast plate with bacon and eggs" loading="lazy"></div>
+          <div class="dish-body">
+            <div class="dish-top"><h4>Central Platter</h4><span class="dish-price">$9.99</span></div>
+            <p>The house breakfast — the one most tables order without asking what's in it.</p>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-photo"><img src="public/menu/pao-con-huevo-frito.png" alt="Portuguese bread roll with a fried egg" loading="lazy"></div>
+          <div class="dish-body">
+            <div class="dish-top"><h4>Pão Con Huevo Frito</h4><span class="dish-price">$4.50</span></div>
+            <p>Fried egg on fresh Portuguese-style bread. Simple, and gone in five minutes.</p>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-photo"><img src="https://images.unsplash.com/photo-1559141680-d0bd7bc5af84?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Cheese omelette plate" loading="lazy"></div>
+          <div class="dish-body">
+            <div class="dish-top"><h4>Omelette Estilo Central</h4><span class="dish-price">$10.99</span></div>
+            <p>The house-style omelette, loaded and built for a full morning.</p>
+          </div>
+        </div>
+      </div>
+      <div class="list-grid" style="margin-top:20px;">
+        <div class="list-card">
+          <div class="list-photo"><img src="public/menu/garden-omelette.png" alt="Garden omelette with cheese, bacon, and tomato" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Garden Omelette (queijo, bacon e tomate)</span><span class="pr">$9.50</span></div>
+        </div>
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Two eggs breakfast plate with toast and potatoes" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Two Eggs Any Style</span><span class="pr">$7.99</span></div>
+        </div>
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1559847844-5315695dadae?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Shrimp omelette on a plate" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Omelette De Camarão</span><span class="pr">$10.99</span></div>
+        </div>
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1604909053190-5a5dc9a6f2c0?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Brazilian feijoada bowl" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Feijoada <span class="origin" style="margin-left:6px;">🇧🇷 BR</span></span><span class="pr">$13.00</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-cat">
+      <div class="menu-cat-head">
+        <h3>Sandwiches</h3>
+        <span class="count">$10–20</span>
+      </div>
+      <div class="dish-grid">
+        <div class="dish-card">
+          <div class="dish-photo"><img src="https://images.unsplash.com/photo-1640290982696-758e885f1859?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Steak sandwich with pickles" loading="lazy"></div>
+          <div class="dish-body">
+            <div class="dish-top"><h4>Steak Sandwich</h4><span class="dish-price">$13.99</span></div>
+            <p>The most-praised item on the whole menu — reviewers call it out by name.</p>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-photo"><img src="public/menu/bacon-egg-cheese-portuguese-roll.png" alt="Bacon egg and cheese on a Portuguese roll" loading="lazy"></div>
+          <div class="dish-body">
+            <div class="dish-top"><h4>Bacon, Egg &amp; Cheese</h4><span class="dish-price">$13.99</span></div>
+            <p>On a fresh Portuguese roll — a Jeff-approved, flaky-bread favorite.</p>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-photo"><img src="public/menu/sandwich-picanha.png" alt="Brazilian picanha steak sandwich" loading="lazy"></div>
+          <div class="dish-body">
+            <div class="dish-top"><h4>Sandwich Picanha</h4><span class="dish-price">$14.99</span></div>
+            <p>Brazilian-style picanha steak sandwich <span class="origin">🇧🇷 BR</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="list-grid" style="margin-top:20px;">
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1550317138-10000687a72b?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Cheese steak sandwich" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Cheese Steak Sandwich</span><span class="pr">$14.99</span></div>
+        </div>
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Crispy chicken sandwich" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Crispy Chicken Sandwich</span><span class="pr">$12.99</span></div>
+        </div>
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Misto quente grilled ham and cheese sandwich" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Misto Quente</span><span class="pr">$6.99</span></div>
+        </div>
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1528736235302-52922df5c122?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Tuna sandwich on bread" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Sandwiche De Atun</span><span class="pr">$12.99</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-cat">
+      <div class="menu-cat-head">
+        <h3>Salgados — Brazilian Snacks</h3>
+        <span class="count">🇧🇷 all under $4</span>
+      </div>
+      <div class="dish-grid">
+        <div class="dish-card">
+          <div class="dish-photo"><img src="public/menu/coxinha.png" alt="Golden Brazilian coxinha croquette" loading="lazy"></div>
+          <div class="dish-body">
+            <div class="dish-top"><h4>Coxinha</h4><span class="dish-price">$3.75</span></div>
+            <p>Shredded chicken, hand-shaped, fried to order.</p>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-photo"><img src="public/menu/pao-de-queijo.png" alt="Fresh baked pão de queijo cheese breads" loading="lazy"></div>
+          <div class="dish-body">
+            <div class="dish-top"><h4>Pão De Queijo</h4><span class="dish-price">$2.00</span></div>
+            <p>Warm cheese bread — the classic side to any coffee order here.</p>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-photo"><img src="public/menu/pastel-carne.png" alt="Golden Brazilian pastel filled with beef" loading="lazy"></div>
+          <div class="dish-body">
+            <div class="dish-top"><h4>Pastel Carne</h4><span class="dish-price">$3.50</span></div>
+            <p>The Ecuadorian empanadas get called out by name in reviews too <span class="origin">🇪🇨 EC</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="list-grid" style="margin-top:20px;">
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1625944525533-473f1a3d54b3?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Cheese pastel pastry" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Pastel Queijo</span><span class="pr">$3.50</span></div>
+        </div>
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1619740455993-9e612b1af08a?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Kibe croquettes on a plate" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Kibe</span><span class="pr">$3.75</span></div>
+        </div>
+        <div class="list-card">
+          <div class="list-photo"><img src="public/menu/empanadas-ecuadorian.png" alt="Ecuadorian empanadas on a plate" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Empanada Ecuatoriana</span><span class="pr">$3.50</span></div>
+        </div>
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Ham and cheese roll pastry" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Enroladinho De Presunto E Queijo</span><span class="pr">$3.50</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-cat">
+      <div class="menu-cat-head">
+        <h3>Coffee &amp; Drinks</h3>
+        <span class="count">small · medium · large</span>
+      </div>
+      <div class="dish-grid">
+        <div class="dish-card">
+          <div class="dish-photo"><img src="public/menu/iced-coffee.png" alt="Iced coffee in a clear cafe cup" loading="lazy"></div>
+          <div class="dish-body">
+            <div class="dish-top"><h4>Iced Coffee</h4><span class="dish-price">$5.00–5.50</span></div>
+            <p>"Genuinely the best iced coffee I've ever had," per one regular.</p>
+          </div>
+        </div>
+      </div>
+      <div class="list-grid" style="margin-top:20px;">
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Cortado in a glass cup" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Cortado</span><span class="pr">$2.90</span></div>
+        </div>
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Galão coffee in a tall glass" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Galão (medium)</span><span class="pr">$3.75</span></div>
+        </div>
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Cappuccino with foam art" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Cappuccino (medium)</span><span class="pr">$4.00</span></div>
+        </div>
+        <div class="list-card">
+          <div class="list-photo"><img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?fm=jpg&q=68&w=700&auto=format&fit=crop" alt="Espresso shot in a small cup" loading="lazy"></div>
+          <div class="list-item"><span class="nm">Espresso</span><span class="pr">$2.85</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="full-menu-note">
+      <p>This is a taste of it — the full menu runs well over 100 items across omelettes, platters, hamburgers, breads, and desserts.</p>
+      <a class="btn-primary" href="http://toasttab.com/" target="_blank" rel="noopener">View full menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <span class="eyebrow">Inside Central &amp; South</span>
+    <h2>A peek before you visit</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item gi-1">
+        <img src="public/storefront-retouched.png" alt="Café storefront" loading="lazy">
+      </div>
+      <div class="gallery-item gi-2">
+        <img src="https://images.unsplash.com/photo-1745871004799-4ff41b068b24?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Breakfast plate" loading="lazy">
+      </div>
+      <div class="gallery-item gi-3">
+        <img src="https://images.unsplash.com/photo-1640290982696-758e885f1859?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Steak sandwich" loading="lazy">
+      </div>
+      <div class="gallery-item gi-4">
+        <img src="https://images.unsplash.com/photo-1759701787895-d0d63aa2acba?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="Bakery counter" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="reviews-head">
+      <div>
+        <span class="eyebrow">Word around East Newark</span>
+        <h2>What regulars keep saying</h2>
+      </div>
+      <div class="big-rating">
+        <div class="num">4.4</div>
+        <div class="stars">★★★★☆</div>
+        <div class="count">from 35 Google reviews</div>
+      </div>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="quote-mark">"</div>
+        <p>A very good, well-priced steak sandwich — reviewers specifically recommend it for a savory breakfast.</p>
+        <div class="who">— Google reviewer</div>
+      </div>
+      <div class="review-card">
+        <div class="quote-mark">"</div>
+        <p>Bacon, egg and cheese on the lightest, flakiest Portuguese roll, plus Ecuadorian empanadas to go.</p>
+        <div class="who">— Google reviewer</div>
+      </div>
+      <div class="review-card">
+        <div class="quote-mark">"</div>
+        <p>Excellent service at a good price, praised in English, Spanish, and Portuguese alike.</p>
+        <div class="who">— Google reviewers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Visit us</span>
+      <h2>Come as you are — bring the dog.</h2>
+      <div class="amenity-row">
+        <span class="amenity">Outdoor seating</span>
+        <span class="amenity">Wi-Fi</span>
+        <span class="amenity">Dogs allowed</span>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
+        <div><div class="lbl">Address</div><div class="val">160 Central Ave, East Newark, NJ 07029</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <div><div class="lbl">Hours today</div><div class="val">Opens 8:30 AM</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 5c0-1 1-1 1-1h3l2 4-2 1.5c1 2.3 2.7 4 5 5l1.5-2 4 2s0 1-1 1c-6.6 0-12-5.4-12-12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <div><div class="lbl">Phone</div><div class="val">(862) 955-3999</div></div>
+      </div>
+      <div class="visit-actions">
+        <a class="btn-primary" href="tel:+18629553999">Call the café</a>
+        <a class="btn-secondary" href="https://maps.google.com/?q=160+Central+Ave+East+Newark+NJ+07029" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+    <div class="map-card">
+      <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0V40" fill="none" stroke="#FBF3E9" stroke-width="0.7"/>
+          </pattern>
+        </defs>
+        <rect width="500" height="400" fill="url(#grid)"/>
+        <path d="M0 90 H500 M0 220 H500 M120 0 V400 M340 0 V400" stroke="#F0B429" stroke-width="1.4" opacity="0.5"/>
+      </svg>
+      <div class="map-pin">
+        <svg class="pin-icon" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z" fill="#E0501C"/><circle cx="12" cy="10" r="2.6" fill="#FBF3E9"/></svg>
+        <div class="addr">160 Central Ave<br>East Newark, NJ 07029</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">Café Central &amp; South <span>· East Newark, NJ</span></div>
+    <div class="fine">© 2026 Café Central &amp; South</div>
+  </div>
+</footer>
+
+</body>
+</html>
